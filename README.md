@@ -9,6 +9,7 @@
 <p align="center"><em>An offline-first Windows pendrive password manager with a clean Apple / Windows 11-inspired desktop UI, built in pure Rust &amp; Slint.</em></p>
 
 <p align="center">
+  <a href="https://github.com/jojin1709/pendrive-vault/releases/latest"><img src="https://img.shields.io/github/v/release/jojin1709/pendrive-vault?style=flat-square&color=0a84ff" alt="Latest Release"></a>
   <a href="https://github.com/jojin1709/pendrive-vault/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/jojin1709/pendrive-vault/build.yml?branch=main&style=flat-square&label=build" alt="Build"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--only-0a84ff?style=flat-square" alt="License: GPL-3.0-only"></a>
   <a href="https://slint.dev"><img src="https://img.shields.io/badge/Made%20with-Slint-2379F4?style=flat-square" alt="Made with Slint"></a>
@@ -21,7 +22,7 @@
 <p align="center">Pure Rust + Slint · Zero Electron overhead · Argon2id + HKDF-SHA256 + XChaCha20-Poly1305 · Portable USB Vault</p>
 
 <p align="center">
-  <a href="https://github.com/jojin1709/pendrive-vault/actions">Download Build</a> ·
+  <a href="https://github.com/jojin1709/pendrive-vault/releases/latest">Download</a> ·
   <a href="SECURITY.md">Threat Model</a> ·
   <a href="THIRD_PARTY_LICENSES.md">Third-Party Licenses</a> ·
   <a href="https://github.com/jojin1709/pendrive-vault/issues">Issues</a>
@@ -53,17 +54,22 @@
 
 ---
 
-## Portable Windows Setup
+## Download &amp; Install
 
-1. Download the **`PenVault-windows`** artifact from **[GitHub Actions](https://github.com/jojin1709/pendrive-vault/actions)** (or build locally with `cargo build --release --workspace`).
-2. Copy the portable folder (`penvault.exe`, `pv.exe`, `pv-host.exe`, `extension\`, `LICENSE`, `THIRD_PARTY_LICENSES.md`) onto your pendrive.
-3. Run `penvault.exe` directly from the pendrive. On first launch, create your master passphrase — PenVault creates `vault.pv` and `pendrive.key` beside the executable.
+Download from **[GitHub Releases](https://github.com/jojin1709/pendrive-vault/releases/latest)**:
 
-### Browser Autofill Setup (Optional)
+- **Windows Installer (`PenVault-Setup.exe`)** — Installs PenVault (`penvault.exe`, `pv.exe`, `pv-host.exe`), bundles the browser extension, and optionally registers the Chrome/Edge/Firefox native messaging host automatically.
+- **Portable Pendrive ZIP (`PenVault-portable.zip`)** — Unzip directly onto your USB pendrive and run `penvault.exe` (no installation required).
+- **Browser Extension ZIP (`PenVault-extension.zip`)** — Unzip and load into Chrome/Edge (`chrome://extensions` → Developer mode → **Load unpacked**) or Firefox (`about:debugging`).
 
-1. Load `extension\` as an unpacked extension in Chrome/Edge (`chrome://extensions` → Developer mode → **Load unpacked**) or as an add-on in Firefox (`about:debugging`).
-2. Run `extension\install-native-host.ps1` (pass `-ChromeExtensionId <id>` for Chrome/Edge) to register `pv-host.exe` in `HKCU`.
-3. Keep `penvault.exe` unlocked while browsing. Every credential request requires clicking **Allow** in PenVault.
+On first launch, create your master passphrase — PenVault creates `vault.pv` and `pendrive.key` beside the executable.
+
+### Browser Autofill Setup
+
+1. Download **`PenVault-extension.zip`** (or use the `extension\` folder included in `PenVault-Setup.exe` / `PenVault-portable.zip`).
+2. Load it as an unpacked extension in Chrome/Edge (`chrome://extensions` → Developer mode → **Load unpacked**) or as an add-on in Firefox (`about:debugging`).
+3. If using the portable ZIP, run `extension\install-native-host.ps1` (pass `-ChromeExtensionId <id>` for Chrome/Edge) to register `pv-host.exe` in `HKCU`. (`PenVault-Setup.exe` does this automatically.)
+4. Keep `penvault.exe` unlocked while browsing. Every credential request requires clicking **Allow** in PenVault.
 
 ---
 
