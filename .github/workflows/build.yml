@@ -14,12 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - uses: EmbarkStudios/cargo-deny-action@v2
+      - uses: taiki-e/install-action@v2
         with:
-          command: check bans licenses
-      - uses: rustsec/audit-check@v2
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          tool: cargo-deny,cargo-audit
+      - run: cargo deny check bans licenses
+      - run: cargo audit
       - run: cargo test --workspace --release
       - run: cargo build --release --workspace
       - name: Package portable folder & extension zip
