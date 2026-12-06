@@ -1,0 +1,24 @@
+[package]
+name = "penvault"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+build = "build.rs"
+
+[dependencies]
+vault_core = { path = "../vault_core" }
+slint = { version = "1.9", features = ["raw-window-handle-06"] }
+arboard = { version = "3", default-features = false }
+rfd = "0.15"
+raw-window-handle = "0.6"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zeroize = "1"
+
+[build-dependencies]
+slint-build = "1.9"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

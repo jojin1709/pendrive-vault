@@ -1,0 +1,24 @@
+[package]
+name = "penvault-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+license = "GPL-3.0-only"
+authors = ["JOJIN JOHN"]
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+vault_core = { path = "../vault_core" }
+
+[[bin]]
+name = "parse_vault"
+path = "fuzz_targets/parse_vault.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+members = ["."]

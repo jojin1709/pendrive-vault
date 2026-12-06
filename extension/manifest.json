@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "PenVault",
+  "version": "0.1.0",
+  "description": "Offline pendrive password manager autofill (requires running PenVault app).",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PenVault"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "penvault@offline.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

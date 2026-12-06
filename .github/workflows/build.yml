@@ -1,0 +1,30 @@
+name: build-windows
+on: [push, workflow_dispatch]
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check bans licenses
+      - uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - run: cargo test --workspace --release
+      - run: cargo build --release --workspace
+      - name: Package portable folder
+        shell: pwsh
+        run: |
+          mkdir PenVault
+          copy target\release\penvault.exe PenVault\
+          copy target\release\pv.exe PenVault\
+          copy target\release\pv-host.exe PenVault\
+          copy LICENSE PenVault\
+          copy THIRD_PARTY_LICENSES.md PenVault\
+          xcopy /E /I extension PenVault\extension
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PenVault-windows
+          path: PenVault
