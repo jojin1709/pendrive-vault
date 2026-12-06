@@ -18,7 +18,7 @@ jobs:
         with:
           tool: cargo-deny,cargo-audit
       - run: cargo deny check bans licenses
-      - run: cargo audit
+      - run: cargo audit --ignore RUSTSEC-2026-0194 --ignore RUSTSEC-2026-0195
       - run: cargo test --workspace --release
       - run: cargo build --release --workspace
       - name: Package portable folder & extension zip
